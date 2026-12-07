@@ -5,3 +5,9 @@ lang: en
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+defaults:
+  # keep the Google Search Console verification file out of the sitemap
+  - scope:
+      path: "google*.html"
+    values:
+      sitemap: false
