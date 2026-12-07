@@ -1,8 +1,8 @@
 name: Build and Publish ESPHome firmware and website
 
-# Builds the firmware and deploys it together with the installer page (static/) to the
-# gh-pages branch, which GitHub Pages serves. Replaces esphome/workflows publish.yml,
-# which ESPHome removed in November 2024.
+# Builds the firmware and deploys it together with the website (static/ plus sections of
+# the README, see tools/site/build_site.py) to the gh-pages branch, which GitHub Pages
+# serves. Replaces esphome/workflows publish.yml, which ESPHome removed in November 2024.
 
 on:
   push:
@@ -10,7 +10,11 @@ on:
       - main
     paths:
       - '*.yaml'
+      - 'README.md'
       - 'static/**'
+      - 'docs/images/**'
+      - 'docs/media/**'
+      - 'tools/site/**'
       - '.github/workflows/publish.yml'
   workflow_dispatch:
 
@@ -56,7 +60,7 @@ jobs:
                 new_install_skip_erase: false, builds: [.]}' \
             output/"$DEVICE"/manifest.json > output/manifest.json
           cat output/manifest.json
-          cp -R static/* output/
+          python3 tools/site/build_site.py output
 
       - name: Deploy to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4.9.0

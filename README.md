@@ -7,6 +7,8 @@
         <img src="https://img.shields.io/badge/ESP_Web_Tools-Install_now-blue" /></a>
 </p>
 
+<!-- site:intro -->
+
 Motorise an ordinary **tilt-and-turn window** (German: *Dreh-Kipp-Fenster*) with two
 3D-printed units, two 12 V servos (DSSERVO DS51150, 150 kg·cm) and an ESP8266 running [ESPHome](https://esphome.io).
 The window shows up in Home Assistant as a `cover` and can be tilted open and closed
@@ -20,9 +22,13 @@ handle screws and the top unit is hot-glued.
   <a href="docs/media/demo.mp4">Full resolution video</a></sub>
 </p>
 
+<!-- /site:intro -->
+
 > **Status: v0.1.** The hardware and firmware have been in daily use for more than a year.
 > Places that still need a value are marked **TBD**; values marked *(estimate)* were derived from
 > the CAD files and still need to be confirmed.
+
+<!-- site:features -->
 
 ## Features
 
@@ -33,6 +39,10 @@ handle screws and the top unit is hot-glued.
 - Bayonet quick release in the linkage, so the window can still be opened completely by hand
 - Hot glue on the top unit doubles as a breakaway point if something jams
 - Firmware can be flashed from the browser (ESP Web Tools) and adopted in the ESPHome dashboard
+
+<!-- /site:features -->
+
+<!-- site:how-it-works -->
 
 ## How it works
 
@@ -63,6 +73,8 @@ Sequence (see [`window-actuator-template-esp8266.yaml`](window-actuator-template
 | 2. Handle servo → tilt position (3 s) | 2. Arm servo → closed position (2 s) |
 | 3. Arm servo → open position (2 s) | 3. Handle servo → closed position (3 s) |
 | 4. Relay off | 4. Relay off |
+
+<!-- /site:how-it-works -->
 
 ## What you need
 
