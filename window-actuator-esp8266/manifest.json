@@ -2,15 +2,15 @@
   "chipFamily": "ESP8266",
   "ota": {
     "path": "window-actuator-esp8266.ota.bin",
-    "md5": "ddfe0874c9acbb381190c390d65dbabc",
-    "sha256": "79f95fb130f207ca1016054a94517cfee1a7cc0cdc440eaf4f247f78ca529468"
+    "md5": "82d68c746e6cf1468bd20a93366d7166",
+    "sha256": "a6653f54999252b8920876405090106ec6983b81f9c5b36f4236d7ce40d2ac2d"
   },
   "parts": [
     {
       "path": "window-actuator-esp8266.factory.bin",
       "offset": 0,
-      "md5": "ddfe0874c9acbb381190c390d65dbabc",
-      "sha256": "79f95fb130f207ca1016054a94517cfee1a7cc0cdc440eaf4f247f78ca529468"
+      "md5": "82d68c746e6cf1468bd20a93366d7166",
+      "sha256": "a6653f54999252b8920876405090106ec6983b81f9c5b36f4236d7ce40d2ac2d"
     }
   ]
 }

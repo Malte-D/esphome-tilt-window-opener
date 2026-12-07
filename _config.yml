@@ -1,4 +1,7 @@
-# CHANGEME: Set these variable to your liking
 title: ESPHome Tilt Window Opener
-description: Powered by ESPHome and ESP Web Tools
+description: Tilts a tilt-and-turn window open and closed from Home Assistant
 theme: jekyll-theme-slate
+lang: en
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
