@@ -64,6 +64,14 @@ $BLENDER -b --factory-startup -P tools/render/pcb.py -- --meshes build/meshes --
 $BLENDER -b --factory-startup -P tools/render/bayonet.py -- \
   --meshes build/meshes --out build/frames/bayonet/f_ --frames 1-270 --samples 32
 tools/render/compose_bayonet.sh build/frames/bayonet docs/media
+
+# 7. Social preview for the website and the repository (window tilted, frame 270)
+for cam in handle top main; do
+  res=960x960; [ $cam = main ] && res=1080x1350
+  $BLENDER -b --factory-startup -P tools/render/scene.py -- \
+    --meshes build/meshes --cam $cam --out build/social/$cam.png --frames 270 --res $res --samples 64
+done
+.venv/bin/python tools/render/social_preview.py build/social docs/images/social-preview.png
 ```
 
 ## Files
@@ -79,6 +87,7 @@ tools/render/compose_bayonet.sh build/frames/bayonet docs/media
 | `pcb.py` | Labelled picture of the PCB, built from the EAGLE board file; also builds the PCB in the handle unit |
 | `bayonet.py` | Close-up animation of the bayonet coupler |
 | `compose_bayonet.sh` | Captions, MP4 and animated WebP for the bayonet animation |
+| `social_preview.py` | Preview image for shared links to the website and the repository |
 
 ## Linkage geometry
 
